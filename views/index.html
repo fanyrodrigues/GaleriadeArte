@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Bem-vindo à Galeria de Arte!</h1>
+<hr>
+<p>Adicione a sua mais bela expressão artistíca aqui.</p>
+<a href="{{ url_for('cadastrar') }}" class="btn btn-primary">Cadastre uma nova Arte</a>
+<a href="{{ url_for('galeria') }}" class="btn btn-secondary">Veja a Galeria</a>
+
+{% endblock %}

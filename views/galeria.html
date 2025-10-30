@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Galeria de Arte</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{category}}">{{message}}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="row">
+    {% for img in imagens %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="/static/uploads/{{img.filename}}" class="card-img-top" style="height: 250px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{img.nome_arte}}</h5>
+                <a href="{{ url_for('excluir', id=img.id) }}" class="btn btn-danger btn-sm" 
+                   onclick="return confirm('Tem certeza que deseja excluir esta arte?')">
+                    Excluir
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

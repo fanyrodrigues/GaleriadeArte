@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Cadastrar Nova Arte</h2>
+
+<div class="container col-6">
+    <div class="card mt-4">
+        <div class="card-body">
+            <form action="{{ url_for('cadastrar') }}" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="nome_arte">Nome da Arte</label>
+                    <input type="text" name="nome_arte" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="imagem">Imagem da Arte</label>
+                    <input type="file" name="imagem" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
